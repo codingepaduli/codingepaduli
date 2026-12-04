@@ -27,24 +27,34 @@ export -f flatpakListAllRemoteApp
 # Display all the installed apps
 # Usage: flatpakListAllInstalledApp
 # Usage: flatpakListAllInstalledApp "application,runtime,..."
-# Usage: flatpakListAllInstalledApp "application,runtime,..." "org.gnome.Platform/x86_64/45"
+# Usage: flatpakListAllInstalledApp "application,runtime,..." "org.gnome.Platform/x86_64/45 org.gnome.Platform/x86_64/46"
 flatpakListAllInstalledApp() {
     defaultFields="application,version,size,runtime"
+    defaultRuntimes="${FLATPAK_RUNTIME_KDE[@]} ${FLATPAK_RUNTIME_GNOME[@]} ${FLATPAK_RUNTIME_FREEDESKTOP[@]}"
 
     # $1 if not empty, default value if $1 is empty or unset
     fields=${1:-$defaultFields}
+    rts=${2:-$defaultRuntimes}
 
-    if [ -z "$2" ]; then
-        flatpak list --app --columns="$fields"
+    local -a runtimes=()
+    if [ -n "${2:-}" ]; then
+        IFS=' ' read -r -a runtimes <<< "$rts"
+    fi
+
+    if [ ${#runtimes[@]} -gt 0 ]; then
+        for runtime in "${runtimes[@]}"; do
+            flatpak list --app --columns="$fields" --app-runtime="$runtime" | tail -n +1
+        done
     else
-        flatpak list --app --columns="$fields" --app-runtime="$2"
+        flatpak list --app --columns="$fields" | cat
     fi
 }
 
 # Display all the installed apps ID
 # Usage: flatpakListAllInstalledAppId
+# Usage: flatpakListAllInstalledAppId "org.gnome.Platform/x86_64/45 org.gnome.Platform/x86_64/46"
 flatpakListAllInstalledAppId() {
-    flatpakListAllInstalledApp "application"
+    flatpakListAllInstalledApp "application" "${1:-}"
 }
 export -f flatpakListAllInstalledAppId
 
@@ -164,6 +174,14 @@ flatpakUpdateAppBasedOnCurrentRuntimeKde() {
     flatpak update "$@" "${apps[@]}"
 }
 export -f flatpakUpdateAppBasedOnCurrentRuntimeKde
+
+# Usage: flatpakUpdateAppBasedOnCurrentRuntimeAll [--assumeyes]
+flatpakUpdateAppBasedOnCurrentRuntimeAll() {
+  flatpakUpdateAppBasedOnCurrentRuntimeKde "$@"
+  flatpakUpdateAppBasedOnCurrentRuntimeGnome "$@"
+  flatpakUpdateAppBasedOnCurrentRuntimeFreedesktop "$@"
+}
+export -f flatpakUpdateAppBasedOnCurrentRuntimeAll
 
 # Usage: flatpakShowRemoteCommitOfApp org.app
 flatpakShowRemoteCommitOfApp() {
