@@ -131,6 +131,8 @@ Per ogni sezione, quindi sotto ogni titolo di secondo livello, inserisco anche u
 
 Si salva nuovamente la pagina web, poi nel browser si aggiorna la pagina.
 
+![Visualizza pagina web](/static/coding/web/html/tagTesto_exe_Titoli e paragrafi.png)
+
 ## Formattazione del testo
 
 Inseriamo nella prima sezione un nuovo paragrafo con la frase "Il **Festival di Sanremo** è una *celebrazione* della musica italiana" inserendo lo stile grassetto e corsivo.
