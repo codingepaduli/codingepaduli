@@ -38,8 +38,9 @@ Realizzare un programma che riempe un vettore di 1.000.000 elementi con numeri c
 Deve eseguire quindi 4 thread per la somma in parallelo degli elementi del vettore.
 Un semaforo attende il completamento delle operazioni dei threads, poi somma i 4 risultati.
 
+<!-- markdownlint-disable MD044 -->
+
 Soluzione:
 
 - [SommaMultithread.java](/static/coding/java/SommaMultithread.java);
 - [SommaMultithread.java](/static/coding/java/SommaThread.java);
-

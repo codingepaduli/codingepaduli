@@ -122,7 +122,6 @@ sqlite3 ":memory:" <<'SQL'
 SQL
 ```
 
-
 ## Gestione tabelle (DML)
 
 Comando per creare una tabella:
@@ -211,7 +210,7 @@ CREATE TABLE tabella (
 
 ## Import ed export in CSV
 
-Import di CSV da CLI. 
+Import di CSV da CLI.
 
 ```bash
 sqlite3 mio.db ".import --csv --skip 1 city.csv city"
@@ -258,9 +257,9 @@ FROM city;
 SQL
 ```
 
-## Export in markdown e html
+## Export in markdown e HTML
 
-Entrambi i formati permettono l'esportazione di una tabella (markdown o html)
+Entrambi i formati permettono l'esportazione di una tabella (markdown o HTML)
 
 ```bash
 sqlite3 mio.db ".mode markdown" ".headers on" "SELECT * FROM tabella;" > report.md
@@ -352,7 +351,7 @@ In questo caso la partizione è per anno, quindi il prezzo minimo è calcolato n
 
 ## Query parametriche
 
-I parametri in una query permettono di creare la query evitando di concatenare la stringa della query a mano. Evita problemi di SQL INJECTION. 
+I parametri in una query permettono di creare la query evitando di concatenare la stringa della query a mano. Evita problemi di SQL INJECTION.
 
 SQLite sostituisce ai parametri i valori passati e poi esegue la query.
 
@@ -416,7 +415,6 @@ La **Common Table Expressions** consente di creare una sorta di "risultato inter
 
 Una CTE ovvero un risultato intermedio si definisce utilizzando la clausola ``WITH``.
 
-
 ```sql
 WITH risultato_itermedio AS (
   SELECT ...
@@ -429,7 +427,7 @@ WHERE ...;
 
 Il vantaggio delle CTE è che permette di spezzare il ragionamento in passaggi logici rendendo il codice molto più semplice da leggere.
 
-## Common Table Expressions (CTE) Ricorsiva 
+## Common Table Expressions (CTE) Ricorsiva
 
 La **CTE gerarchica** permette di navigare alberi e grafi in maniera ricorsiva. Può essere definita con la clausola ``WITH RECURSIVE``.
 
@@ -498,10 +496,10 @@ Le funzioni CRUD principali sono:
 - ``json_insert(colonna, percorso, valore)``: Aggiunge la chiave solo se non esiste;
 - ``json_replace(colonna, percorso, valore)``: Modifica la chiave solo se esiste già;
 - ``colonna -> percorso``: è una scorciatoia di ``json_extract(colonna, percorso1)``, recupera un solo valore;
-- ``colonna ->> percorso``: è una scorciatoia di ``CAST( json_extract(colonna, percorso1) ) AS type ``, recupera un solo valore ed effettua il CAST verso il tipo SQL (intero, testo, ecc...);
+- ``colonna ->> percorso``: è una scorciatoia di ``CAST( json_extract(colonna, percorso1) ) AS type``, recupera un solo valore ed effettua il CAST verso il tipo SQL (intero, testo, ecc...);
 
 ```sql
-INSERT INTO prodotti VALUES 
+INSERT INTO prodotti VALUES
 (2, json_object('marca', 'Apple', 'colore', 'bianco', 'prezzo', 1000));
 
 -- inserimento diretto
@@ -581,7 +579,7 @@ Tutte le operazioni CRUD in questo caso avvengono utilizzando rowid come chiave 
 
 ### Full-Text Search (FTS) con tabella dati e tabella indice
 
-2. Quando si realizza la ricerca Full-Text usando una tabella principale per contenere i dati e la tabella FTS come indice, si utilizza la tabella FTS5 solo per la ricerca.
+Quando si realizza la ricerca Full-Text usando una tabella principale per contenere i dati e la tabella FTS come indice, si utilizza la tabella FTS5 solo per la ricerca.
 
 In questo caso il ``rowid`` della tabella FTS5 è esattamente uguale alla PRIMARY KEY della tabella contenente i dati. Questo permette ricerche molto veloci.
 
@@ -591,7 +589,7 @@ Per creare la tabella virtuale di tipo FTS5 come indice, occorre specificare non
 
 - ``content=TABELLA``: in quale tabella sono i dati;
 - ``content_rowid=PRIMARY_KEY``: la chiave primaria a cui legare il campo **rowid** di SQLite;
-- ``tokenize=unicode61``: l'algoritmo di ricerca e suddivisione delle parole. 
+- ``tokenize=unicode61``: l'algoritmo di ricerca e suddivisione delle parole.
   1. ``unicode61`` è l'algoritmo che si adatta al linguaggio italiano, permette di cercare parole accentate senza indicare l'accento e di utilizzare la radice di una parola;
   2. ``porter`` è l'algoritmo che si adatta al linguaggio inglese;
   3. verificare gli altri algoritmi in base alla lingua;
