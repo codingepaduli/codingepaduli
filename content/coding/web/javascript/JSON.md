@@ -36,7 +36,7 @@ JSON è un sottoinsieme di regole di sintassi del linguaggio JavaScript e con qu
 
 Quasi tutti gli spazi presenti in un documento JSON sono ignorati, tranne quelli presenti nella prima riga prima del carattere di inizio documento, che rendono invalido il documento.
 
-Gli spazi di indentazione, sebbene ignorati, sono graditi quando utilizzati per migliorare la leggibilità del documento JSON. 
+Gli spazi di indentazione, sebbene ignorati, sono graditi quando utilizzati per migliorare la leggibilità del documento JSON.
 
 ### Sintassi dei dati primitivi
 
@@ -86,7 +86,7 @@ Un **oggetto** è una lista di **proprietà** racchiuse tra parentesi graffe.
 Le sole parentesi graffe (sia aperta che chiusa) ``{}`` senza nessuna proprietà indicano un **oggetto vuoto**.
 
 Una **proprietà** di un oggetto è una coppia "nome-valore", in cui nome e valore sono separati dal simbolo dei due punti ``:``.
-Lo standard prevede che il nome della proprietà sia **sempre** racchiuso tra doppi apici. 
+Lo standard prevede che il nome della proprietà sia **sempre** racchiuso tra doppi apici.
 Il valore associato ad una proprietà può essere:
 
 - un oggetto;
@@ -225,7 +225,6 @@ Come si può notare, le parentesi quadre all'inizio ed alla fine indicano un arr
 
 Nel seguente esempio, vediamo come un array contiene una lista di array:
 
-
 ```json
 [
   ["Moby dick", 23.56,  true],
@@ -264,7 +263,6 @@ Quando di parla di annidamento o di **oggetti annidati** (detti anche *dipendent
 Non c'è nessun vincolo nell'organizzare i dati con più livelli di annidamento.
 
 Un esempio di documento JSON con 4 livelli di annidamento è il seguente array di due "libri" (quindi di tipo "oggetto"), ognuno contenente un array di personaggi composto da tre oggetti personaggio:
-
 
 ```json
 [
@@ -394,7 +392,7 @@ let obj = JSON.parse(text)
 
 ### Accesso a proprietà con nomi che hanno caratteri incompatibili
 
-Poichè il formato JSON non pone vincoli ai nomi delle proprietà di un oggetto, si può avere difficoltà ad accedere al valore di queste proprietà dal linguaggio di programmazione, come in Javascript.
+Poichè il formato JSON non pone vincoli ai nomi delle proprietà di un oggetto, si può avere difficoltà ad accedere al valore di queste proprietà dal linguaggio di programmazione, come in JavaScript.
 
 Consideriamo ad esempio il seguente oggetto ``persona``:
 
@@ -406,7 +404,7 @@ let persona = {
 }
 ```
 
-In questo caso, "nome completo" contiene uno spazio, quindi non si può accedere al valore utilizzano ``persona.nome completo``, la presenza dello spazio in Javascript genera un errore nello script. Per accedere a questo valore, bisogna usare la sintassi delle parentesi quadre: ``persona["nome completo"]``.
+In questo caso, "nome completo" contiene uno spazio, quindi non si può accedere al valore utilizzano ``persona.nome completo``, la presenza dello spazio in JavaScript genera un errore nello script. Per accedere a questo valore, bisogna usare la sintassi delle parentesi quadre: ``persona["nome completo"]``.
 
 Stesso discorso per "percorso\\file", che contiene un escape, quindi per accedere a questo valore bisogna usare la sintassi delle parentesi quadre: ``persona["percorso\\file"]``
 

@@ -131,7 +131,11 @@ Per ogni sezione, quindi sotto ogni titolo di secondo livello, inserisco anche u
 
 Si salva nuovamente la pagina web, poi nel browser si aggiorna la pagina.
 
+<!-- markdownlint-disable MD044  -->
+
 ![Visualizza pagina web](/static/coding/web/html/tagTesto_exe_Titoli e paragrafi.png)
+
+<!-- markdownlint-enable MD044  -->
 
 ## Formattazione del testo
 
