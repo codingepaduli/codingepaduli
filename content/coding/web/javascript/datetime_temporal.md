@@ -66,6 +66,24 @@ L'oggetto ``Temporal`` modernizza e semplifica la gestione delle date, degli ora
 - rappresentare una durata di tempo (ad esempio, giorni, ore, minuti), utilizzando l'oggetto ``Temporal.Duration``;
 - rappresentare un punto specifico nel tempo, espresso in millisecondi dall'epoca Unix (1 gennaio 1970) utilizzando l'oggetto ``Temporal.Instant``.
 
+## Il problema della mancanza del fuso orario
+
+Il problema della rappresentazione dell'orario senza indicare la zona non permette di contestualizzare l'evento accaduto. Ad esempio:
+
+A Sydney un utente ha notifica di un acquisto alle 12.00 del 16 agosto 2024. La banca salva il pagamento in questo formato: ``2024-08-16T12:00:00+10:00``. Il +10:00 indica che, in quel momento, Sydney è 10 ore avanti rispetto all’UTC. Lo stesso orario può essere rappresentato in UTC con ``1723759200000``.
+
+L'utente a Sydney visualizza il pagamento e l'orario dell'acquisto è indicato con ``16 agosto 2024 ore 12.00``.
+
+L'utente vuole bloccare il pagamento e contatta la banca. Ma il direttore della banca non vede nessun pagamento effettuato nell'orario indicato dall'utente. Ne vede uno effettuato il ``16 agosto 2024 ore 4.00``.
+
+L'utente, confuso, si collega tramite VPN al suo pc aziendale a Madrid, qui sono le ore ``04:00 del 16 agosto``. La notifica sul pc aziendale indica un acquisto effettuato il ``16 agosto 2024 ore 4.00``.
+
+Quando è stato effettuato l'acquisto?
+
+Contattati gli sviluppatori del sistema informatico, a seguito di un confronto tra il direttore e l'utente, si comprende che l'orario del pagamento salvato sul sistema ``2024-08-16T12:00:00+10:00`` è riferito a Sydney, che si trova al fuso orario ``UTC+10``, mentre a Madrid, che si trova al fuso orario ``UTC+2`` il pagamento viene visualizzato con le otto ore di differenza, per cui le ``12.00`` di Sydney sono le ``4.00`` di Madrid.
+
+Ciò significa che dato un evento salvato su un server aziendale, nessuno può sapere se l'evento è avvenuto a Sydney (``UTC+10``), a Madrid (``UTC+2``) o in quale altra parte del mondo, e questo può essere un problema nelle comunicazioni.
+
 ## Utilizzo dell'oggetto ``Date``
 
 E' possibile creare una variabile a cui assegnare un momento temporale utilizzando l'oggetto ``Date``. Possiamo indicare in formato stringa il momento temporale desiderato, se non indichiamo nulla viene assegnata la data, l'ora  ed il fuso orario attuale:
