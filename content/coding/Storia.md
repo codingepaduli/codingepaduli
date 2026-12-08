@@ -131,6 +131,8 @@ Lo standard internazionale definisce il seguente formato in cui scrivere date e 
 2022-07-08T00:14:07+03.30[Europe/Rome]
 ```
 
+Una nota importante riguarda il fatto che non tutti i formati per rappresentare la data e/o l'orario validi per la RFC 3339 del 2004 sono formati validi anche per ISO 8601 del 2004, e viceversa. Solo un piccolo insieme di formati è valido per entrambi, è consigliato scegliere quindi accuratamente il formato e valutare la compatibilità.
+
 Gli aggiornamenti del 2019 e del 2024 si sono resi necessari per risolvere un altro grande problema: la rappresentazione dell'orario senza indicare la zona non permetteva di contestualizzare l'evento accaduto.
 
 ### Il problema della contestualizzare dell'evento
