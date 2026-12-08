@@ -112,6 +112,45 @@ Nel 1980 nasce il sistema dei nomi di dominio (DNS), un servizio che permette di
 
 A fine anni 80 nasce il primo virus, che colpisce migliaia di computer in rete.
 
+## Il problema dell'orario nelle telecomunicazioni e nei trasporti
+
+Nella gran parte della storia, ogni città regolava il proprio orario in base al Sole. Le meridiane per misurare l'ora erano uno strumento molto comune, sostituite poi dagli orologi. Il mezzogiorno arrivava quando il Sole toccava il punto più alto del cielo, ma dato che il nostro pianeta Terra ruota intorno al proprio asse, le ore dodici di ogni città erano diverse, a Napoli che era più ad Est mezzogiorno arrivava qualche minuto prima che a Roma, più ad Ovest, e quasi mezz'ora prima che a Torino.
+Questa differenza di orari non era un problema, non si notava, poichè spostarsi da una città all'altra comportava ore e anche giorni di viaggio.
+Nel 1800 tutto cambia per l'arrivo dei treni, in Italia in particolare nel 1839 viene inaugurata la tratta Napoli-Portici, la prima linea ferroviaria italiana. Ogni linea ferroviaria inizia ad adottare un orario, quella piemontese adotta l'orario di Torino, quella Lombarda anche, la linea ferroviaria Toscana adotta l'orario di Firenze, la linea Campana l'orario di Napoli e cosi via.
+L'arrivo del telegrafo porta un altro problema legato all'orario, le informazioni partono da una città che adotta un determinato orario e arrivano istantaneamente in una seconda città che adotta un orario differente.
+Nasce quindi una prima convenzione per adattare un unico orario, quello di Roma. Poi, nel 1893, un ulteriore passo avanti porta ad adottare in Italia l'orario dell'Europa Centrale.
+
+Con internet abbiamo gli standard [ISO-8601-2019 Information interchange - Representation of dates and times](https://www.iso.org/obp/ui#iso:std:iso:8601:-1:ed-1:v1:en) del 2019, che aggiorna la versione precedenti dello standard [ISO 8601 Information interchange - Representation of dates and times](https://it.wikipedia.org/wiki/ISO_8601) del 2004.
+
+In particolare sui protocolli internet le rappresentazioni di date ed orari sono ulteriormente ristrette dalla specifica [RFC 9557 del 2024](https://www.rfc-editor.org/rfc/rfc9557.pdf) che estende la [RFC 3339 del 2004](https://datatracker.ietf.org/doc/html/rfc3339).
+
+Lo standard internazionale definisce il seguente formato in cui scrivere date e orari, in cui la parte indicata da ``zone`` è stata aggiunta a seguito degli aggiornamenti del 2019 e del 2024: ``YYYY``-``MM``-``DD``T``hh``:``mm``:``ss``.``KKK`` ``timezone`` ``[zone]``, come nel seguente esempio:
+
+```plaintext
+2022-07-08T00:14:07Z[Europe/London]
+2022-07-08T00:14:07+03.30[Europe/Rome]
+```
+
+Gli aggiornamenti del 2019 e del 2024 si sono resi necessari per risolvere un altro grande problema: la rappresentazione dell'orario senza indicare la zona non permetteva di contestualizzare l'evento accaduto.
+
+### Il problema della contestualizzare dell'evento
+
+La contestualizzazione dell'evento si può spiegare con il seguente esempio:
+
+A Sydney un utente ha notifica di un acquisto alle 12.00 del 16 agosto 2024. La banca salva il pagamento in questo formato: ``2024-08-16T12:00:00+10:00``. Il +10:00 indica che, in quel momento, Sydney è 10 ore avanti rispetto all’UTC. Lo stesso orario può essere rappresentato in UTC con ``1723759200000``.
+
+L'utente a Sydney visualizza il pagamento e l'orario dell'acquisto è indicato con ``16 agosto 2024 ore 12.00``.
+
+L'utente vuole bloccare il pagamento e contatta la banca. Ma il direttore della banca non vede nessun pagamento effettuato nell'orario indicato dall'utente. Ne vede uno effettuato il ``16 agosto 2024 ore 4.00``.
+
+L'utente, confuso, si collega tramite VPN al suo pc aziendale a Madrid, qui sono le ore ``04:00 del 16 agosto``. La notifica sul pc aziendale indica un acquisto effettuato il ``16 agosto 2024 ore 4.00``.
+
+Quando è stato effettuato l'acquisto?
+
+Contattati gli sviluppatori del sistema informatico, a seguito di un confronto tra il direttore e l'utente, si comprende che l'orario del pagamento salvato sul sistema ``2024-08-16T12:00:00+10:00`` è riferito a Sydney, che si trova al fuso orario ``UTC+10``, mentre a Madrid, che si trova al fuso orario ``UTC+2`` il pagamento viene visualizzato con le otto ore di differenza, per cui le ``12.00`` di Sydney sono le ``4.00`` di Madrid.
+
+Ciò significa che dato un evento salvato su un server aziendale, nessuno può sapere se l'evento è avvenuto a Sydney (``UTC+10``), a Madrid (``UTC+2``) o in quale altra parte del mondo, e questo può essere un problema nelle comunicazioni.
+
 ## Storia del World Wide Web
 
 Il **World Wide Web** (dall'inglese "Rete di Ampiezza Globale") è il servizio di internet che permette di navigare tra i siti web utilizzando i collegamenti tra un sito e l'altro. Sono questi collegamenti tra i vari siti web a creare una rete di estensione mondiale.
@@ -136,14 +175,22 @@ Nel 1860 viene scoperto l'acido desossiribonucleico e abbreviato col termine DNA
 
 Sono la microbiologa francese Emmanuelle Charpentier e alla biochimica statunitense Jennifer Doudna, premi Nobel 2020 per la chimica, a scoprire il metodo CRISPR/Cas9 per l’editing genetico, ovvero per individuare all'interno delle cellule una parte del DNA e sostituirla con una nuova sequenza.
 
+## Intelligenza artificiale
+
+Nel 1956 John McCarthy e altri ricercatori promossero il seminario di Dartmouth, considerato la nascita dell’IA come disciplina e il momento in cui si diffuse il termine intelligenza artificiale. Si discussero idee gia note come quella del modello matematico dei neuroni "artificiali" e del test di Alan Turing per valutare se "le macchine possono pensare".
+
+Dal 2010 il "deep learning" su reti neurali inizio ad avere successo, la potenza di calcolo delle GPU e la creazione di grandi archivi di dati permettevano alla macchina di apprendere rappresentazioni via via più complesse, imparando a distinguere bordi e forme, poi parti di oggetti e infine categorie come “gatto”, “auto” o “segnale stradale”. Con queste tecniche sono nati la classificazione delle foto, la rilevazione degli oggetti nelle foto e nei video, il riconoscimento vocale e la trascrizione, la traduzione automatica.
+
+Nel 2017 l'architettura di rete neurale detta "Transformer" consente un ulteriore passo in avanti, permettendo ai modelli di elaborare sequenze di parole, valutando come ogni parola si collega alle altre in una frase.
+
+Nel 2022 viene presentato da OpenAI il modello di intelligenza artificiale chiamato ChatGPT, accessibile attraverso un’interfaccia conversazionale, in cui si potevano fare domande successive e chiedere chiarimenti.
+
 ## Sviluppi futuri
 
 L'uomo oggi si trova a riavvolgere il cerchio e sperimentare in prima persona la creazione di macchinari sempre più simili a una forma di vita vera e propria.
 
-Nella robotica il reperimento delle informazioni dell'ambiente circostante e la reazione alla corretta elaborazione permettono la guida autonoma di auto e droni, le case domotiche, le aziende di produzione senza operai.
+La robotica che gia permetteva le case domotiche e le aziende di produzione senza operai, oggi sta integrando sistemi di intelligenza artificiale, permettendo ai robot di affiancare e sostituire l'uomo in molti compiti che richiedono l'intelligenza umana.
 
-L'intelligenza artificiale permette di realizzare sistemi di analisi e di produzione non supervisionata.
+Sono in sperimentazione sistemi di intelligenza artificiale fatti con neuroni biologici, e non circuiti elettronici. E lo studio della genetica anche da parte dell'intelligenza artificiale sta facendo enormi progressi.
 
-L'editing genetico permette di progettare organismi geneticamente modificati con le caratteristiche desiderate.
-
-È difficile prevedere quale sarà il futuro, la padronanza di queste tecnologie che alla base hanno l'elaborazione e la comunicazione delle informazioni Come nei film di fantascienza forse della vita a dei biorobot, i famosi cyborg programmati in laboratorio non più realizzati in metallo bensí in carne ed ossa.
+Vedremo se la ricerca ci porterà alla creazione di robot non metallici, ma biologici, con le caratteristiche desiderate.
