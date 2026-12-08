@@ -226,31 +226,21 @@ Le informazioni per i social network sono descritte attraverso l'Open Graph prot
 I social estraggono le informazioni di una pagina web dalle seguenti chiavi:
 
 ```html
-<!--indica il contenuto che si condivide, scegliendo tra:
+<!--indica il tipo di contenuto che si condivide, scegliendo tra:
     website, article o video.movie -->
 <meta property="og:type" content="website">
-<!--indica il linguaggio utilizzato -->
+<!-- Il nome del sito web -->
+<meta property="og:site_name" content="NomeSito.it">
+<!--Il linguaggio utilizzato -->
 <meta property="og:locale" content="it_IT">
-<!--indica le informazioni sulla pagina web -->
+<!--Le informazioni sulla pagina web -->
+<meta property="og:url" content="https://example.com/paginaWeb.html">
 <meta property="og:title" content="Titolo pagina">
 <meta property="og:description" content="Descrizione pagina">
-<!--indica l'immagine principale della pagina con relativa descrizione -->
+<!--L'immagine principale della pagina con relativa descrizione -->
 <meta property="og:image" content="https://example.com/image.jpg">
 <meta property="og:image:alt" content="Descrizione immagine">
 ```
-
-Twitter fa eccezione, perché usa le Twitter Card, una tecnologia proprietaria, a cui si rimanda per approfondimenti.
-
-Twitter estrae le informazioni di una pagina web dalle seguenti chiavi:
-
-```html
-<meta name="twitter:creator" content="@account_twitter">
-<meta property="twitter:title" content="Page Title">
-<meta property="twitter:image" content="https://example.com/image.jpg">
-<meta property="twitter:description" content="Descrizione pagina">
-```
-
-**Si fa notare che per quanto riguarda i social, sia "Open Graph", sia le "Twitter Card" descrivono le informazioni attraverso l'etichetta ``meta`` che in alcuni casi fa uso dell'attributo ``property`` al posto dell'attributo ``name``.**
 
 ### Risorse collegate al documento
 
@@ -284,6 +274,31 @@ Di seguito un esempio di metadati relativi alle risorse collegate, da includere 
 <!-- Icon in the highest resolution -->
 <link rel="icon" sizes="192x192" href="/path/to/icon.png">
 ```
+
+Alcuni siti web possono associare a distinti indirizzi web la stessa pagina HTML, ad esempio:
+
+```plaintext
+https://esempio.it/prodotti/smartphone
+https://www.esempio.it/prodotti/smartphone
+https://www.esempio.it/prodotti/tecnologia/smartphone
+```
+
+In questo caso, è possibile indicare l'indirizzo principale con:
+
+```html
+<link rel="canonical" href="https://esempio.it/prodotti/smartphone">
+```
+
+Nel caso che la stessa pagina web sia tradotta in più lingue, possiamo indicarle con:
+
+```html
+<link rel="alternate" hreflang="it"     href="https://esempio.it/it/pagina">
+<link rel="alternate" hreflang="en"     href="https://esempio.it/en/page">
+<link rel="alternate" hreflang="fr"     href="https://esempio.it/fr/page">
+<link rel="alternate" hreflang="x-default" href="https://esempio.it/pagina">
+```
+
+L'attributo ``hreflang`` indica la lingua della pagina web, quando assume il valore ``x-default`` indica l'indirizzo suggerito per le lingue che non sono specificate.
 
 ### Icone del sito web
 
